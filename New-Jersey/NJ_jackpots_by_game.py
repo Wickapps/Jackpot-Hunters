@@ -20,6 +20,14 @@ import numpy as np
 import argparse
 import os
 from pypdf import PdfReader
+import sys
+
+# Fix Windows console encoding for Unicode characters
+if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
 
 # Suppress noisy warnings
 logging.getLogger('tabula').setLevel(logging.ERROR)
@@ -357,6 +365,6 @@ tprint("PROCESSING COMPLETE!")
 tprint("=" * 80)
 
 # Save all output to file
-with open(output_dir + fn_summary, 'w') as f:
+with open(output_dir + fn_summary, 'w', encoding='utf-8') as f:
     f.write('\n'.join(all_output))
 tprint(f"\n✓ Full output saved to: {output_dir}{fn_summary}")

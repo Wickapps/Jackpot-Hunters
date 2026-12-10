@@ -1,0 +1,118 @@
+============================================================
+NJ JACKPOT ANALYSIS BY DENOMINATION
+============================================================
+Input file: data/NJ_jackpots_2025.pdf
+Output directory: output/
+Output Excel: output/NJ_jackpots_2025_by_denom.xlsx
+Output chart: output/NJ_jackpots_2025_by_denom.png
+Output summary: output/NJ_jackpots_2025_by_denom_summary.txt
+Ignore NaN denominations: False
+============================================================
+
+Using tabula-py with stream mode for large PDF
+Detected 182 pages in PDF
+
+Processing pages 1-30...
+✓ (31 tables)
+Processing pages 31-60...
+✓ (30 tables)
+Processing pages 61-90...
+✓ (30 tables)
+Processing pages 91-120...
+✓ (30 tables)
+Processing pages 121-150...
+✓ (30 tables)
+Processing pages 151-180...
+✓ (30 tables)
+Processing pages 181-182...
+✓ (2 tables)
+
+Total tables extracted: 183
+Removed summary table
+
+Combined rows before cleanup: 5814
+
+Table Rows=5814, Columns=7
+Saved Excel to: output/NJ_jackpots_2025_by_denom.xlsx
+
+============================================================
+NEW JERSEY JACKPOT ANALYSIS SUMMARY
+============================================================
+
+Input file: NJ_jackpots_2025.pdf
+Filter NaN denominations: False
+
+------------------------------------------------------------
+BASIC STATISTICS
+------------------------------------------------------------
+Start date:      01/01/2025
+End date:        12/31/2025
+Total jackpots:  5814
+Jackpots > $1M:  25 (0.43%)
+Total amount:    $442,930,771.52
+Average:         $76,183.48
+Online jackpots: 3250 (55.90%)
+
+------------------------------------------------------------
+TOP 10 MANUFACTURERS
+------------------------------------------------------------
+IGT                              918
+ARISTOCRAT TECH                  762
+EVOLUTION                        694
+DRAFTKINGS INC                   655
+FANDUEL                          287
+LNW GAMING, INC.                 272
+LIGHT & WONDER-SCI. GAMES        220
+LIGHT & WONDER                   122
+DIGITAL GAMING CORP              119
+GVC                              100
+
+------------------------------------------------------------
+TOP 10 GAMES (ONLINE)
+------------------------------------------------------------
+NJ $0.10/$0.20 Progressive Jackpot          93
+NJ $0.10 Multi-Level Jackpot                67
+DraftKings Craps                            65
+DraftKings Rocket                           58
+Cash Eruption High Stakes                   52
+Cash Eruption                               45
+Game King Video Poker                       41
+Rocket 2                                    41
+Crazy Time                                  40
+DraftKings Blackjack                        34
+
+------------------------------------------------------------
+TOP 10 GAMES (LAND-BASED)
+------------------------------------------------------------
+Dragon Link                                 86
+Double Double Bonus Poker                   67
+Double Top Dollar                           42
+First Person Baccarat                       38
+Dragon Cash                                 36
+Dragon Link Golden Century                  33
+Golden Century Dragon Link                  32
+Golden Century - Dragon Link                28
+NJ $0.10 Multi-Level Jackpot                23
+Triple Double Bonus Poker                   22
+
+------------------------------------------------------------
+JACKPOTS BY DENOMINATION
+------------------------------------------------------------
+$0.01         21  ( 0.36%)
+$0.05          9  ( 0.15%)
+$0.25         20  ( 0.34%)
+$1            16  ( 0.28%)
+$5            28  ( 0.48%)
+$10           11  ( 0.19%)
+$20            4  ( 0.07%)
+$100          24  ( 0.41%)
+Multi         65  ( 1.12%)
+NaN         5616  (96.59%)
+
+============================================================
+
+Bar chart saved to: output/NJ_jackpots_2025_by_denom.png
+
+============================================================
+PROCESSING COMPLETE!
+============================================================

@@ -28,6 +28,14 @@ import argparse
 import os
 import re
 from datetime import datetime
+import sys
+
+# Fix Windows console encoding for Unicode characters
+if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
 
 # Suppress noisy warnings
 logging.getLogger('tabula').setLevel(logging.ERROR)
@@ -273,9 +281,18 @@ def parse_gaming_table_multi_period(table):
 
         return pd.DataFrame(data)
 
-    current_month = parse_period(0, win_col=2) if ncols > 2 else parse_period(0)
-    three_month = parse_period(0, loc_col=3, data_col=4) if ncols > 4 else pd.DataFrame()
-    twelve_month = parse_period(0, loc_col=6, data_col=7) if ncols > 7 else pd.DataFrame()
+    # Detect column layout: 7-col (2026+) vs 8-col (2025 and earlier).
+    # In 7-col layout, Win% is in col 1; in 8-col, col 1 is NaN and Win% is in col 2.
+    if ncols <= 7:
+        # 7-column layout: Win%=1, 3mo loc=2 data=3, 12mo loc=5 data=6
+        current_month = parse_period(0, win_col=1)
+        three_month = parse_period(0, loc_col=2, data_col=3) if ncols > 3 else pd.DataFrame()
+        twelve_month = parse_period(0, loc_col=5, data_col=6) if ncols > 6 else pd.DataFrame()
+    else:
+        # 8-column layout: Win%=2, 3mo loc=3 data=4, 12mo loc=6 data=7
+        current_month = parse_period(0, win_col=2)
+        three_month = parse_period(0, loc_col=3, data_col=4) if ncols > 4 else pd.DataFrame()
+        twelve_month = parse_period(0, loc_col=6, data_col=7) if ncols > 7 else pd.DataFrame()
 
     return current_month, three_month, twelve_month
 
@@ -470,7 +487,7 @@ summary_text = "\n".join(summary_lines)
 tprint("\n" + summary_text)
 
 # Save to file
-with open(output_dir + fn_summary, 'w') as f:
+with open(output_dir + fn_summary, 'w', encoding='utf-8') as f:
     f.write('\n'.join(all_output))
 
 tprint(f"\n{'=' * 80}")

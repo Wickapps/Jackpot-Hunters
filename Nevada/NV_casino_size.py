@@ -36,6 +36,14 @@ import argparse
 import os
 import re
 from datetime import datetime
+import sys
+
+# Fix Windows console encoding for Unicode characters
+if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
 
 # Optional OCR imports for scanned PDFs
 try:
@@ -630,7 +638,7 @@ plt.close()
 # ────────────────────────────────────────────────
 # SAVE TEXT SUMMARY
 # ────────────────────────────────────────────────
-with open(output_dir + fn_summary, 'w') as f:
+with open(output_dir + fn_summary, 'w', encoding='utf-8') as f:
     f.write('\n'.join(all_output))
 
 tprint(f"\n{'=' * 80}")

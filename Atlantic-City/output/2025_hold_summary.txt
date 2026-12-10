@@ -1,0 +1,105 @@
+================================================================================
+ATLANTIC CITY HOLD PERCENTAGE ANALYSIS - FINDING THE LOOSEST SLOTS
+================================================================================
+Input file: data/2025.pdf
+Output directory: output/
+Output Excel: output/2025_hold_analysis.xlsx
+Output heatmap: output/2025_hold_heatmap.png
+Output rankings: output/2025_hold_rankings.png
+Output summary: output/2025_hold_summary.txt
+================================================================================
+
+Extracting slot win data from PDF...
+
+Trying lattice extraction...
+Lattice mode: 11 tables, 0 usable
+Trying stream extraction...
+Stream mode: 3 tables, 3 usable
+
+Parsing table 1 (shape: (12, 17))...
+  Extracted 33 data points
+
+Parsing table 2 (shape: (13, 22))...
+  Extracted 36 data points
+
+Parsing table 3 (shape: (13, 21))...
+  Extracted 26 data points
+
+Total: 95 casino-denomination data points extracted
+Analyzed 95 casino-denomination combinations
+Casinos: 9
+Denominations: 11
+
+================================================================================
+ATLANTIC CITY HOLD PERCENTAGE ANALYSIS - LOOSE SLOT FINDER
+================================================================================
+
+Input file: 2025.pdf
+
+Lower Win% = Better for Players = 'Looser' Slots
+
+--------------------------------------------------------------------------------
+OVERALL CASINO RANKINGS (Average Win% Across All Denominations)
+--------------------------------------------------------------------------------
+Rank   Casino                      Avg Win% Rating         
+--------------------------------------------------------------------------------
+1      Ocean Resort                   5.10% ★★★ Loosest    
+2      Golden Nugget                  7.80% ★★★ Loosest    
+3      Bally's AC                     8.06% ★★★ Loosest    
+4      Resorts                        8.84% ★★★ Loosest    
+5      Tropicana                      9.60% ★ Good         
+6      Caesars                        9.79% ★ Good         
+7      Harrah's                       9.95% ★ Good         
+8      Hard Rock                     10.45% Average        
+9      Borgata                       11.25% Average        
+
+--------------------------------------------------------------------------------
+LOOSEST CASINO BY DENOMINATION
+--------------------------------------------------------------------------------
+Denomination    Loosest Casino                  Win%
+--------------------------------------------------------------------------------
+$0.01           Ocean Resort                  10.40%
+$0.05           Tropicana                      4.60%
+$0.25           Tropicana                      6.40%
+$0.50           Harrah's                       4.30%
+$1.00           Resorts                        6.50%
+$5.00           Caesars                        7.00%
+$25.00          Ocean Resort                 -23.60%
+$100            Golden Nugget                  2.50%
+Multi-Denom     Borgata                        7.30%
+Other           Borgata                        6.20%
+
+--------------------------------------------------------------------------------
+TIGHTEST CASINO BY DENOMINATION
+--------------------------------------------------------------------------------
+Denomination    Tightest Casino                 Win%
+--------------------------------------------------------------------------------
+$0.01           Borgata                       18.70%
+$0.05           Borgata                       25.20%
+$0.25           Borgata                       15.60%
+$0.50           Hard Rock                     18.70%
+$1.00           Golden Nugget                  9.20%
+$5.00           Borgata                       10.10%
+$25.00          Harrah's                      13.00%
+$100            Tropicana                     19.10%
+Multi-Denom     Bally's AC                     9.80%
+Other           Harrah's                      14.00%
+
+================================================================================
+KEY INSIGHTS FOR JACKPOT HUNTERS
+================================================================================
+
+✓ Focus on casinos with Win% below 9.5% for best odds
+✓ Lower denominations typically have higher hold percentages
+✓ Win% variations between casinos can be significant
+✓ Check the heatmap to see patterns across denominations
+
+================================================================================
+
+✓ Detailed data saved to: output/2025_hold_analysis.xlsx
+✓ Heatmap saved to: output/2025_hold_heatmap.png
+✓ Rankings chart saved to: output/2025_hold_rankings.png
+
+================================================================================
+PROCESSING COMPLETE!
+================================================================================

@@ -28,6 +28,14 @@ import argparse
 import os
 from pypdf import PdfReader
 import re
+import sys
+
+# Fix Windows console encoding for Unicode characters (★ etc.)
+if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
 
 # Suppress noisy warnings
 logging.getLogger('tabula').setLevel(logging.ERROR)
@@ -107,20 +115,20 @@ def clean_numeric(val):
 def normalize_denom(name):
     """Normalize denomination name from PDF header"""
     s = re.sub(r'\s*Slot\s+Machines?\s*$', '', name.strip(), flags=re.I).strip()
-    if re.search(r'\.01', s):
+    if re.search(r'\.01\b', s):
         return '$0.01'
-    if re.search(r'\.05', s):
+    if re.search(r'\.05\b', s):
         return '$0.05'
-    if re.search(r'\.25', s):
+    if re.search(r'\.25\b', s):
         return '$0.25'
-    if re.search(r'\.50', s):
+    if re.search(r'\.50\b', s):
         return '$0.50'
-    if re.search(r'1\.00', s):
-        return '$1.00'
-    if re.search(r'5\.00', s):
-        return '$5.00'
-    if re.search(r'25\.00', s):
+    if re.search(r'\$25\.00', s):
         return '$25.00'
+    if re.search(r'\$5\.00', s):
+        return '$5.00'
+    if re.search(r'\$1\.00', s):
+        return '$1.00'
     if re.search(r'\$?100', s):
         return '$100'
     if re.search(r'[Mm]ulti', s):
@@ -455,7 +463,7 @@ tprint("PROCESSING COMPLETE!")
 tprint("=" * 80)
 
 # Save all output to file
-with open(output_dir + fn_summary, 'w') as f:
+with open(output_dir + fn_summary, 'w', encoding='utf-8') as f:
     f.write('\n'.join(all_output))
 tprint(f"\n✓ Full output saved to: {output_dir}{fn_summary}")
 
