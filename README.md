@@ -20,13 +20,14 @@ The scripts allow readers to **replicate the statistical analysis used in the bo
 
 ------
 
-# Latest Updates — June 2026
+# Latest Updates — December 2026
 
 The jurisdiction scripts were re-validated against the most recently published regulatory data:
 
-- **Nevada — bug fix.** Corrected slot win% parsing in `NV_overview.py`, `NV_casino_size.py`, and `NV_win_pct_location_annual.py`. The Nevada Gaming Control Board statewide table renders as **8 columns** (regional tables as 7), and the win% lives in its own column — not the trailing value in the first column, which is the month-over-month **% change**. The scripts now read win% from the correct column (col 2 statewide / col 1 regional). This fixes incorrect statewide win percentages and statewide rows that were previously dropped. Validated against the April 2026 NGCB monthly report.
-- **New Jersey — validated, no changes needed.** All five `NJ_jackpots_*` scripts parse the current NJ Division of Gaming Enforcement jackpot publication correctly. Note that the publication repeats recent jackpots across its "Last 30 Days" and year-to-date sections, so raw totals include a small number of duplicate rows (an inherent feature of the source data).
-- **Atlantic City — awaiting data.** The state has **not yet published the 2025** annual slot and table game report. It is absent from the [DGE index](https://www.njoag.gov/about/divisions-and-offices/division-of-gaming-enforcement-home/financial-and-statistical-information/annual-slot-and-table-game-data/) and the expected `…/AnnualSlotTableGameData/2025.pdf` URL returns 404. The latest available year remains **2024**. Such are the perils of published data.
+- **Nevada — column layout fix.** The NGCB switched from an 8-column to a **7-column** PDF layout starting in 2026. `NV_overview.py` now detects the column count and maps Win%, 3-month, and 12-month data to the correct columns for both layouts. The other three Nevada scripts (`NV_win_pct_location_annual.py`, `NV_casino_size.py`, `NV_win_pct_vegas_reno.py`) already handled both layouts via adaptive column detection. Validated against the **October 2026** NGCB monthly report.
+- **Atlantic City — bug fix + 2025 data.** Fixed `normalize_denom()` in `AC_hold_percentage.py` — the regex pattern `5\.00` was matching "$25.00" as a substring, silently dropping the entire **$25.00 denomination** from all analyses. Fixed by anchoring patterns with `\$` prefix. The state has now published the **2025** annual report; script validated against 2022–2025 data (9 casinos, 11 denominations).
+- **New Jersey — validated, no changes needed.** All five `NJ_jackpots_*` scripts parse the current 2025 NJ Division of Gaming Enforcement jackpot publication correctly (5,320+ land-based jackpots). Note that the publication repeats recent jackpots across its "Last 30 Days" and year-to-date sections, so raw totals include a small number of duplicate rows (an inherent feature of the source data).
+- **All scripts — Windows encoding fix.** Added UTF-8 encoding support for console output and file writes across all 10 analysis scripts. Unicode characters (★, ✓, ⭐, etc.) previously crashed on Windows' default cp1252 encoding.
 
 ------
 
@@ -152,7 +153,7 @@ See [New-Jersey/README.md](New-Jersey/README.md) for full documentation, data so
 | --- | --- |
 | `AC_hold_percentage.py` | Hold % by casino and denomination — lower = looser |
 
-**Data source:** https://www.nj.gov/oag/ge/docs/Financials/AnnualSlotTableGameData/2024.pdf
+**Data source:** https://www.nj.gov/oag/ge/docs/Financials/AnnualSlotTableGameData/2025.pdf
 
 See [Atlantic-City/README.md](Atlantic-City/README.md) for full documentation and usage.
 
